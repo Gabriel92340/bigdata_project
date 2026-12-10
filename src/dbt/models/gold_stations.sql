@@ -9,4 +9,5 @@ select
     round(100 * avg((places = 0)::integer), 1) as pct_plein
 from {{ ref('silver_velib') }}
 group by 1
+having count(*) >= 5
 order by pct_vide desc, pct_plein desc
