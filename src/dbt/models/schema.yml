@@ -1,0 +1,19 @@
+version: 2
+
+models:
+  - name: silver_velib
+    columns:
+      - name: code_station
+        data_tests: [not_null]
+      - name: releve_a
+        data_tests: [not_null]
+      - name: capacite
+        data_tests: [not_null]
+  - name: gold_horaire
+    columns:
+      - name: heure
+        data_tests: [not_null, unique]
+  - name: gold_stations
+    columns:
+      - name: code_station
+        data_tests: [not_null, unique]

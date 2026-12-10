@@ -1,0 +1,9 @@
+velib:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: velib.duckdb
+      threads: 2
+      settings:
+        TimeZone: UTC

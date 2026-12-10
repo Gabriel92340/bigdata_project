@@ -1,0 +1,5 @@
+velib.duckdb
+target/
+logs/
+__pycache__/
+.venv/
