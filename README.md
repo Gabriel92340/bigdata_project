@@ -29,6 +29,6 @@ Which Velib' stations of central Paris are most often empty or full, and at whic
    - `kubectl create configmap s3-config --from-literal=AWS_ENDPOINT_URL="https://$AWS_S3_ENDPOINT" --from-literal=AWS_DEFAULT_REGION=us-east-1 --from-literal=LAB_BUCKET_NAME="$LAB_BUCKET_NAME"`
    - `kubectl create secret generic s3-credentials --from-literal=AWS_ACCESS_KEY_ID="$AWS_ACCESS_KEY_ID" --from-literal=AWS_SECRET_ACCESS_KEY="$AWS_SECRET_ACCESS_KEY" --from-literal=AWS_SESSION_TOKEN="$AWS_SESSION_TOKEN"`
 4. Start the collection: `kubectl apply -f k8s/cronjob-velib.yaml`. Stop it with `kubectl patch cronjob velib-collecte -p '{"spec":{"suspend":true}}'`.
-5. Create the DuckDB S3 secret (see the course DuckDB lab), then run the pipeline: `cd src/dbt && uvx --from dbt-duckdb dbt build --profiles-dir .`
+5. Create the DuckDB S3 secret (`CREATE PERSISTENT SECRET s3_onyxia_connection (TYPE s3, PROVIDER credential_chain, ENDPOINT 's3.seaweedfs.adm.adaltas.cloud', REGION 'us-east-1', URL_STYLE 'path')`), then run the pipeline: `cd src/dbt && uvx --from dbt-duckdb dbt build --profiles-dir .`
 6. Spark silver: see `src/spark/`. Pandas verification: see `src/verification/`.
 7. Restart notes: Onyxia credentials are temporary, so recreate the `s3-credentials` secret and the DuckDB secret after a service restart. A restart wipes `/home/onyxia/work`, so clone the repository again.
