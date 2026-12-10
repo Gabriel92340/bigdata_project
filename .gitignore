@@ -3,3 +3,4 @@ target/
 logs/
 __pycache__/
 .venv/
+.user.yml
