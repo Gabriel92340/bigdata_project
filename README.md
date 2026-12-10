@@ -12,11 +12,11 @@
 - Name: Velib' Metropole, real-time availability (Open Data Paris)
 - URL: https://opendata.paris.fr/explore/dataset/velib-disponibilite-en-temps-reel/
 - License: Licence Ouverte / Open Licence (Etalab)
-- Download date: 2026-12-10 (one snapshot every 5 minutes, 100 stations per snapshot)
-- Size: about 1.4 MB of raw JSON (around 55 files of 25 KB)
+- Download date: 2026-12-10 (snapshots every 5 minutes, then every 2 minutes, from 14:40 to 23:13 Paris time)
+- Size: 3.5 MiB of raw JSON (144 files of about 25 KB)
 
 ## Problem statement
-Which Velib' stations of central Paris are most often empty or full, and at which hours? We collect snapshots of 100 stations every 5 minutes into S3 (bronze), clean them with dbt and DuckDB (silver) and aggregate them by hour and by station (gold). One result is recomputed independently with Spark and pandas.
+Which Velib' stations of central Paris are most often empty or full, and at which hours? We collect snapshots of 100 stations every 5 then every 2 minutes into S3 (bronze), clean them with dbt and DuckDB (silver) and aggregate them by hour and by station (gold). One result is recomputed independently with Spark and pandas.
 
 ## S3 paths
 - Raw: `s3://user-g-chevallier-ece/bigdata_project/bronze/velib/`
