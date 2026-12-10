@@ -1,0 +1,37 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: velib-collecte
+spec:
+  schedule: "*/5 * * * *"
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 2
+  failedJobsHistoryLimit: 2
+  jobTemplate:
+    spec:
+      backoffLimit: 1
+      template:
+        spec:
+          restartPolicy: Never
+          containers:
+            - name: collecte
+              image: amazon/aws-cli:latest
+              command: ["sh", "-c"]
+              args:
+                - |
+                  set -e
+                  HORODATAGE=$(date -u +%Y%m%dT%H%M%SZ)
+                  URL="https://opendata.paris.fr/api/explore/v2.1/catalog/datasets/velib-disponibilite-en-temps-reel/records?limit=100&order_by=stationcode&select=stationcode,name,capacity,numbikesavailable,numdocksavailable,is_renting,is_returning,duedate,nom_arrondissement_communes"
+                  curl -fsS --max-time 30 "$URL" | aws s3 cp - "s3://$LAB_BUCKET_NAME/bigdata_project/bronze/velib/velib_$HORODATAGE.json"
+                  echo "relevé $HORODATAGE déposé"
+              envFrom:
+                - configMapRef:
+                    name: s3-config
+                - secretRef:
+                    name: s3-credentials
+              resources:
+                requests:
+                  cpu: 50m
+                  memory: 64Mi
+                limits:
+                  memory: 256Mi
