@@ -2,7 +2,7 @@
 
 ## Authors
 - CHEVALLIER Gabriel
-- NOM Prénom
+- LEBOURDAIS Matéo
 
 ## Prerequisites
 
