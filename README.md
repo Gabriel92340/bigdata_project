@@ -11,7 +11,7 @@
 ## Dataset
 - Name: Velib' Metropole, real-time availability (Open Data Paris)
 - URL: https://opendata.paris.fr/explore/dataset/velib-disponibilite-en-temps-reel/
-- License: Licence Ouverte / Open Licence (Etalab)
+- License: Open Database License (ODbL)
 - Download date: 2026-12-10 (snapshots every 5 minutes, then every 2 minutes, from 14:40 to 23:13 Paris time)
 - Size: 3.5 MiB of raw JSON (144 files of about 25 KB)
 
