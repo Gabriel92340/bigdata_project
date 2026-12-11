@@ -71,8 +71,8 @@ quarantine = deduped.filter(~valid).withColumn(
 time_transform = time.time() - start
 
 start = time.time()
-silver.coalesce(1).write.mode("overwrite").parquet(f"{SILVER}/silver_velib")
-quarantine.coalesce(1).write.mode("overwrite").parquet(f"{SILVER}/quarantaine_velib")
+silver.coalesce(1).write.mode("overwrite").parquet(f"{SILVER}/silver_velib_spark")
+quarantine.coalesce(1).write.mode("overwrite").parquet(f"{SILVER}/quarantaine_velib_spark")
 time_write = time.time() - start
 
 n_silver = silver.count()

@@ -26,9 +26,9 @@ raw = pd.concat(frames, ignore_index=True)
 clean = pd.DataFrame({
     "releve_a": raw["releve_a"],
     "code_station": raw["stationcode"].astype(str),
-    "capacite": raw["capacity"],
-    "velos": raw["numbikesavailable"],
-    "places": raw["numdocksavailable"],
+    "capacite": pd.to_numeric(raw["capacity"]),
+    "velos": pd.to_numeric(raw["numbikesavailable"]),
+    "places": pd.to_numeric(raw["numdocksavailable"]),
     "maj_station": pd.to_datetime(raw["duedate"], utc=True),
 })
 
