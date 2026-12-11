@@ -8,6 +8,7 @@ select
     round(100 * avg((velos = 0)::integer), 1) as pct_vide,
     round(100 * avg((places = 0)::integer), 1) as pct_plein
 from {{ ref('silver_velib') }}
+where location_ouverte and retour_ouvert
 group by 1
 having count(*) >= 5
 order by pct_vide desc, pct_plein desc

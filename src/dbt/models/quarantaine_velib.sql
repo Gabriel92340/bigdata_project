@@ -8,4 +8,4 @@ select
         else 'incoherence_velos_places_capacite'
     end as motif
 from {{ ref('stg_velib') }}
-where not (capacite > 0 and velos >= 0 and places >= 0 and velos + places <= capacite)
+where capacite is null or velos is null or places is null or not (capacite > 0 and velos >= 0 and places >= 0 and velos + places <= capacite)
